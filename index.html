@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div>
+    <h1>Guess a number between 1 to 10</h1>
+    <input id="userguess">
+    <button onclick="guessinggame()">check</button>
+    <p id="score">score: 10</p>
+    <p id="result"></p>
+    </div>
+    <script>
+        var Userguess = document.getElementById("userguess")
+        var Output = document.getElementById("result")
+        var randomnumber = Math.floor(Math.random() * 10 + 1)
+        var resultscore = document.getElementById("score")
+        var score = 10
+        function guessinggame() 
+        {
+            var guessednumber = Number(Userguess.value)
+            if (randomnumber == guessednumber) {
+                Output.textContent = "You guessed it right"
+            }
+            else {
+                Output.textContent = "You guessed it wrong try to guess correctly"
+                score = score - 1;
+                resultscore.textContent = "score:" + score
+            }
+        }
+    </script>
+</body>
+
+</html>
